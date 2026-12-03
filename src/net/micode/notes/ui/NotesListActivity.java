@@ -33,6 +33,7 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.text.Editable;
 import android.text.TextUtils;
+import android.text.format.DateUtils;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.ActionMode;
@@ -68,6 +69,7 @@ import net.micode.notes.gtask.remote.GTaskSyncService;
 import net.micode.notes.model.WorkingNote;
 import net.micode.notes.tool.BackupUtils;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.LocalSummary;
 import net.micode.notes.tool.ResourceParser;
 import net.micode.notes.ui.NotesListAdapter.AppWidgetAttribute;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
@@ -78,6 +80,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.HashSet;
+import java.util.ArrayList;
 
 // 主列表页：笔记/文件夹展示、导航、新建、批量删除/移动、搜索、同步入口
 public class NotesListActivity extends Activity implements OnClickListener, OnItemLongClickListener {
@@ -607,6 +610,99 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         this.startActivityForResult(intent, REQUEST_CODE_OPEN_NODE);
     }
 
+    private static final class FocusItem {
+        long id;
+        long alertDate;
+        boolean pinned;
+        String title;
+        String summary;
+    }
+
+    // 只读取本机未删除的置顶便签和未来 24 小时内的提醒便签。
+    private void showTodayFocus() {
+        new AsyncTask<Void, Void, ArrayList<FocusItem>>() {
+            @Override
+            protected ArrayList<FocusItem> doInBackground(Void... unused) {
+                ArrayList<FocusItem> items = new ArrayList<FocusItem>();
+                long now = System.currentTimeMillis();
+                String[] projection = { NoteColumns.ID, NoteColumns.SNIPPET,
+                        NoteColumns.PINNED, NoteColumns.ALERTED_DATE };
+                String selection = NoteColumns.TYPE + "=? AND " + NoteColumns.PARENT_ID
+                        + "<>? AND (" + NoteColumns.PINNED + "=1 OR ("
+                        + NoteColumns.ALERTED_DATE + ">=? AND " + NoteColumns.ALERTED_DATE
+                        + "<=?))";
+                String[] args = { String.valueOf(Notes.TYPE_NOTE),
+                        String.valueOf(Notes.ID_TRASH_FOLER), String.valueOf(now),
+                        String.valueOf(now + DateUtils.DAY_IN_MILLIS) };
+                Cursor cursor = mContentResolver.query(Notes.CONTENT_NOTE_URI, projection,
+                        selection, args, NoteColumns.PINNED + " DESC, "
+                                + NoteColumns.ALERTED_DATE + " ASC");
+                if (cursor == null) return items;
+                try {
+                    while (cursor.moveToNext() && items.size() < 12) {
+                        FocusItem item = new FocusItem();
+                        item.id = cursor.getLong(0);
+                        item.title = cursor.getString(1);
+                        item.pinned = cursor.getInt(2) != 0;
+                        item.alertDate = cursor.getLong(3);
+                        try {
+                            item.summary = LocalSummary.summarize(
+                                    WorkingNote.load(NotesListActivity.this, item.id).getContent());
+                        } catch (RuntimeException e) {
+                            Log.w(TAG, "Cannot summarize note " + item.id, e);
+                            item.summary = "";
+                        }
+                        items.add(item);
+                    }
+                } finally {
+                    cursor.close();
+                }
+                return items;
+            }
+
+            @Override
+            protected void onPostExecute(final ArrayList<FocusItem> items) {
+                if (isFinishing()) return;
+                if (items.isEmpty()) {
+                    Toast.makeText(NotesListActivity.this, R.string.today_focus_empty,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                CharSequence[] labels = new CharSequence[items.size()];
+                for (int i = 0; i < items.size(); i++) {
+                    FocusItem item = items.get(i);
+                    String title = item.title == null ? "" : item.title.replace('\n', ' ').trim();
+                    if (title.length() > 42) title = title.substring(0, 42) + "…";
+                    labels[i] = (item.pinned ? "★ " : "")
+                            + (item.alertDate >= System.currentTimeMillis() ? "◷ " : "")
+                            + title;
+                }
+                new AlertDialog.Builder(NotesListActivity.this)
+                        .setTitle(R.string.menu_today_focus)
+                        .setItems(labels, new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int which) {
+                                final FocusItem item = items.get(which);
+                                String summary = item.summary.length() == 0
+                                        ? item.title : item.summary;
+                                new AlertDialog.Builder(NotesListActivity.this)
+                                        .setTitle(R.string.today_focus_summary)
+                                        .setMessage(summary)
+                                        .setPositiveButton(R.string.today_focus_open,
+                                                new DialogInterface.OnClickListener() {
+                                            public void onClick(DialogInterface ignored, int button) {
+                                                Intent intent = new Intent(NotesListActivity.this,
+                                                        NoteEditActivity.class);
+                                                intent.setAction(Intent.ACTION_VIEW);
+                                                intent.putExtra(Intent.EXTRA_UID, item.id);
+                                                startActivityForResult(intent, REQUEST_CODE_OPEN_NODE);
+                                            }
+                                        }).setNegativeButton(android.R.string.cancel, null).show();
+                            }
+                        }).show();
+            }
+        }.execute();
+    }
+
     // 进入文件夹：切换 id、重新查询、更新状态与标题栏（通话夹隐藏新建按钮）
     private void openFolder(NoteItemData data) {
         mCurrentFolderId = data.getId();
@@ -866,6 +962,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         int itemId = item.getItemId();
         if (itemId == R.id.menu_new_folder) {
             showCreateOrModifyFolderDialog(true);
+        } else if (itemId == R.id.menu_today_focus) {
+            showTodayFocus();
         } else if (itemId == R.id.menu_export_text) {
             exportNoteToText();
         } else if (itemId == R.id.menu_sync) {

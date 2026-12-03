@@ -38,6 +38,10 @@
     <string name="format_move_notes_to_folder">已將所選 %1$d 便籤移到 %2$s 文件夾</string>
     <!-- note list string -->
     <string name="menu_create_folder">新建文件夾</string>
+    <string name="menu_today_focus">今日重點</string>
+    <string name="today_focus_empty">暫無置頂或即將提醒的便簽</string>
+    <string name="today_focus_summary">本地關鍵句</string>
+    <string name="today_focus_open">打開便簽</string>
     <string name="menu_export_text">導出文本</string>
     <string name="menu_sync">同步</string>
     <string name="menu_sync_cancel">取消同步</string>
