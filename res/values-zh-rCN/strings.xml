@@ -37,6 +37,10 @@
     <string name="note_link_other">打开地图</string>
     <!-- note list string -->
     <string name="menu_create_folder">新建文件夹</string>
+    <string name="menu_today_focus">今日重点</string>
+    <string name="today_focus_empty">暂无置顶或即将提醒的便签</string>
+    <string name="today_focus_summary">本地关键句</string>
+    <string name="today_focus_open">打开便签</string>
     <string name="menu_export_text">导出文本</string>
     <string name="menu_sync">同步</string>
     <string name="menu_sync_cancel">取消同步</string>
