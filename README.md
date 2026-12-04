@@ -33,6 +33,8 @@ python -m unittest discover -s tests/quality -p 'test_*.py' -v
 
 ## 最新改动的验收状态
 
-最终整体验收报告针对 `a9f5e1f`。之后 `develop` 又修改了提醒标题，使未过期提醒显示**实际设定的日期与时间**；该修改需要在当前提交上重新构建，并在模拟器核对“两小时后”和“明早 9 点”的选择框预览、保存后标题及提醒时间。完成前不把旧版整体验收结果当作此改动的运行证据。请将新结果补入 [提醒修复复测记录](doc/reminder-header-recheck.md)。
+最终整体验收报告针对 `a9f5e1f`。之后提醒标题改为显示实际设定时间；[苏可复核](doc/members/c/pr7-recheck/README.md)和[胡嘉豪独立场景复测](doc/reminder-header-recheck.md)均已提交，各自的测试 SHA、环境和 lint 数字分别记录。
+
+实验功能“今日重点”与本地关键句摘要见[功能说明](doc/today-focus.md)。目前纯 Java 摘要检查已通过；完整 Android 构建和设备验收完成前，不将其计为已验收成果。该功能不调用大模型 API。
 
 Google Tasks 远端同步依赖旧接口；现有验收只证明同步入口可打开，不宣称远端服务可用。完整限制见[最终验收报告](doc/members/c/final-acceptance/README.md)。
