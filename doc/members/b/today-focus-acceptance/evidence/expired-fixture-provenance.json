@@ -1,0 +1,6 @@
+{
+  "method": "Set only alert_date of existing B3 UI-created note while app stopped; no source changes",
+  "note_id": 4,
+  "device_now_ms": 1796366288000,
+  "expired_alert_date_ms": 1796362688000
+}

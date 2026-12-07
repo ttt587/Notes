@@ -1,5 +1,9 @@
 # B 模块第二阶段测试记录
 
+## 今日重点提醒筛选（2026-12-04 实测，12 月 7 日补交）
+
+本次独立验收的 [8 项记录、环境和截图引用](today-focus-acceptance/test-record.md) 与 [APK 版本核对](today-focus-acceptance/版本与证据确认.md)单独保存。8 项通过、11 张截图全部对应苏可交付的 `43694f6` APK；过期和回收站数据的准备方法已注明。以下 11 月 2 日快捷提醒回归保留为历史记录。
+
 ## 2026-11-02 合并 develop 后的实际分支回归
 
 记录人：胡嘉豪 202430224010。个人分支 `member/b-quick-reminder`，PR [#4](https://github.com/ttt587/Notes/pull/4)，目标 `develop`。

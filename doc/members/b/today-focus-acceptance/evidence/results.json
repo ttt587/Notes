@@ -1,0 +1,177 @@
+{
+  "recorder": "胡嘉豪 202430224010",
+  "tested_apk_source_sha": "43694f62f03c0a5f73fde52c5613468fd3075c96",
+  "run_id": "b_focus_filter_20261204_43694f6",
+  "timezone": "Asia/Shanghai",
+  "actual_apk_sha256": "7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671",
+  "device": "emulator-5556 / b-reminder-api36 / Android 16 API36 x86_64 / 1080x1920",
+  "language": "zh-CN",
+  "screenshots": 11,
+  "passed": 8,
+  "failed": 0,
+  "fixtures": [
+    {
+      "case": "B1",
+      "note_id": 2,
+      "_id": 2,
+      "snippet": "B1－IN－24H",
+      "parent_id": 0,
+      "pinned": 0,
+      "alert_date": 1796373240000,
+      "reminder_local_time": "2026-12-04 16:34:00"
+    },
+    {
+      "case": "B2",
+      "note_id": 3,
+      "_id": 3,
+      "snippet": "B2－OVER－24H",
+      "parent_id": 0,
+      "pinned": 0,
+      "alert_date": 1796970900000,
+      "reminder_local_time": "2026-12-11 14:35:00"
+    },
+    {
+      "case": "B3",
+      "note_id": 4,
+      "_id": 4,
+      "snippet": "B3－EXPIRED",
+      "parent_id": 0,
+      "pinned": 0,
+      "alert_date": 1796362688000,
+      "reminder_local_time": "2026-12-04 13:38:08"
+    },
+    {
+      "case": "B4",
+      "note_id": 8,
+      "_id": 8,
+      "snippet": "B4－TRASH－I－N24H",
+      "parent_id": -3,
+      "pinned": 0,
+      "alert_date": 1796373480000,
+      "reminder_local_time": "2026-12-04 16:38:00"
+    },
+    {
+      "case": "B5",
+      "note_id": 6,
+      "_id": 6,
+      "snippet": "B－5PIN－AND－REMIND",
+      "parent_id": 0,
+      "pinned": 1,
+      "alert_date": 1796373300000,
+      "reminder_local_time": "2026-12-04 16:35:00"
+    },
+    {
+      "case": "B6",
+      "note_id": 7,
+      "_id": 7,
+      "snippet": "B6－NO－REMINDER",
+      "parent_id": 0,
+      "pinned": 0,
+      "alert_date": 0,
+      "reminder_local_time": "未设置（0）"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "04-initial-today-focus",
+      "actual_labels": [
+        "★ ◷ B－5PIN－AND－REMIND",
+        "◷ B1－IN－24H"
+      ],
+      "actual_note_ids": [
+        6,
+        2
+      ],
+      "expected_note_ids": [
+        6,
+        2
+      ],
+      "result": "PASS",
+      "screenshot": "evidence/screenshots/04-initial-today-focus.png"
+    },
+    {
+      "stage": "06-after-B1-cancelled-focus",
+      "actual_labels": [
+        "★ ◷ B－5PIN－AND－REMIND"
+      ],
+      "actual_note_ids": [
+        6
+      ],
+      "expected_note_ids": [
+        6
+      ],
+      "result": "PASS",
+      "screenshot": "evidence/screenshots/06-after-B1-cancelled-focus.png"
+    },
+    {
+      "stage": "08-after-B5-cancelled-focus",
+      "actual_labels": [
+        "★ B－5PIN－AND－REMIND"
+      ],
+      "actual_note_ids": [
+        6
+      ],
+      "expected_note_ids": [
+        6
+      ],
+      "result": "PASS",
+      "screenshot": "evidence/screenshots/08-after-B5-cancelled-focus.png"
+    }
+  ],
+  "cases": [
+    {
+      "case": "未来24小时内提醒",
+      "note_id": 2,
+      "actual": "进入列表一次",
+      "result": "PASS"
+    },
+    {
+      "case": "超过24小时提醒",
+      "note_id": 3,
+      "actual": "未进入列表",
+      "result": "PASS"
+    },
+    {
+      "case": "已过期提醒",
+      "note_id": 4,
+      "actual": "未进入列表",
+      "result": "PASS"
+    },
+    {
+      "case": "回收站未来提醒",
+      "note_id": 8,
+      "actual": "未进入列表",
+      "result": "PASS"
+    },
+    {
+      "case": "同时置顶与提醒去重",
+      "note_id": 6,
+      "actual": "首位显示，只有一次",
+      "result": "PASS"
+    },
+    {
+      "case": "未置顶便签取消提醒后刷新",
+      "note_id": 2,
+      "actual": "alert_date=0，从列表移除",
+      "result": "PASS"
+    },
+    {
+      "case": "置顶便签取消提醒后刷新",
+      "note_id": 6,
+      "actual": "alert_date=0，仍保留一条，提醒标记消失",
+      "result": "PASS"
+    },
+    {
+      "case": "无提醒普通便签对照",
+      "note_id": 7,
+      "actual": "未进入列表",
+      "result": "PASS"
+    }
+  ],
+  "fixture_preparation": {
+    "expired": "UI-created B3; only alert_date set to a past timestamp while app stopped",
+    "trash": "UI-created reminder B4; parent_id set to Notes.ID_TRASH_FOLER (-3); local unsynced UI deletion is physical"
+  },
+  "project_code_modified": false,
+  "code_committed": false
+}
