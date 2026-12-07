@@ -1,0 +1,13 @@
+﻿验收 APK 交付文件：C:\Users\zxdyx\Desktop\Notes-PR10-43694f6-debug.apk.1
+交付文件 SHA-256：7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671
+交付文件大小：1,075,625 bytes
+
+设备：emulator-5554（Medium_Phone AVD），Android API 36，Physical size: 1080x2400
+安装路径：/data/app/~~7TuH5PouYBFVkUJ0GgBhHg==/net.micode.notes-uYynjLiG8sQBvgx5Sbkjlg==/base.apk
+设备内 base.apk SHA-256：7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671
+
+versionName=0.1 / versionCode=1（minSdk 14, targetSdk 34）
+    versionCode=1 minSdk=14 targetSdk=34
+    versionName=0.1
+    lastUpdateTime=2026-12-07 02:45:12
+      firstInstallTime=2026-12-07 02:45:12

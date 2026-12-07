@@ -1,0 +1,34 @@
+2026-12-04 14:18:29 +08:00
+43694f62f03c0a5f73fde52c5613468fd3075c96
+## member/c-today-focus-build-fix...origin/member/c-today-focus-build-fix
+java version "21.0.10" 2026-01-20 LTS
+Java(TM) SE Runtime Environment (build 21.0.10+8-LTS-217)
+Java HotSpot(TM) 64-Bit Server VM (build 21.0.10+8-LTS-217, mixed mode, sharing)
+javac 21.0.10
+Pkg.Desc=Android SDK Platform 14
+Pkg.UserSrc=false
+Platform.Version=14
+Platform.CodeName=
+Pkg.Revision=3
+AndroidVersion.ApiLevel=34
+AndroidVersion.ExtensionLevel=7
+AndroidVersion.IsBaseSdk=true
+Layoutlib.Api=15
+Layoutlib.Revision=1
+Platform.MinToolsRev=22
+Pkg.UserSrc=false
+Pkg.Revision=34.0.0
+#Pkg.Revision=34.0.0 rc3
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index 6b09cb4..87299a5 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -41,7 +41,7 @@
+     <!-- notes list string -->
+     <string name="format_folder_files_count" translatable="false">(%d)</string>
+     <string name="menu_create_folder">New Folder</string>
+-    <string name="menu_today_focus">Today's Focus</string>
++    <string name="menu_today_focus">Today\'s Focus</string>
+     <string name="today_focus_empty">No pinned or upcoming reminder notes</string>
+     <string name="today_focus_summary">Offline key sentence</string>
+     <string name="today_focus_open">Open note</string>
