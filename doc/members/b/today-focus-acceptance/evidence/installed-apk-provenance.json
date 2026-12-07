@@ -1,0 +1,12 @@
+{
+  "tested_apk_source_sha": "43694f62f03c0a5f73fde52c5613468fd3075c96",
+  "installed_apk_sha256": "7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671",
+  "supplied_apk_sha256": "7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671",
+  "same_bytes": true,
+  "device": "emulator-5556",
+  "api": "36",
+  "release": "16",
+  "timezone": "Asia/Shanghai",
+  "app_locales": "Locales for net.micode.notes for user 0 are [zh-CN]",
+  "capture_device_epoch_seconds": 1796366565
+}

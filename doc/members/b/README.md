@@ -1,5 +1,9 @@
 # B 同学模块成果
 
+## 2026-12-07 今日重点提醒筛选材料
+
+胡嘉豪（202430224010）的 [8 项设备实测记录](today-focus-acceptance/test-record.md)、[11 张原始截图](today-focus-acceptance/evidence/screenshots/)及[逐项版本与 APK 哈希确认](today-focus-acceptance/版本与证据确认.md)。实测日期为 2026-12-04，测试提交 `43694f62f03c0a5f73fde52c5613468fd3075c96`；实际安装 APK SHA-256 为 `7030a44347c7fc9c617c81c7598c8527ebcdb2acf5d837cd9574fe8ec6e1f671`。8 项通过、0 项失败；12 月 7 日仅复核并补交材料，没有重跑设备测试。
+
 ## 2026-11-02 合并 develop 后验证
 
 已把包含 A 字数统计和 C 兼容修复的 `origin/develop`（`cbb6ccd`）合入个人分支，解决 Manifest、开机接收器和编辑页三处冲突。保留 A 的字数监听和 C 的兼容配置，同时保留快捷提醒与统一恢复调度。
