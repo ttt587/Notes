@@ -1,0 +1,16 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=net.micode.notes/.ui.NotesListActivity }
+Status: ok
+LaunchState: COLD
+Activity: net.micode.notes/.ui.NotesListActivity
+TotalTime: 4775
+WaitTime: 4990
+Complete
+
+    topResumedActivity=ActivityRecord{185685290 u0 net.micode.notes/.ui.NotesListActivity t73}
+ANDROID_RUNTIME=NONE
+UI hierchary dumped to: /sdcard/pr10-fixed-main.xml
+/sdcard/pr10-fixed-main.xml: 1 file pulled, 0 skipped. 1.4 MB/s (22674 bytes in 0.015s)
+/sdcard/pr10-fixed-main.png: 1 file pulled, 0 skipped. 25.5 MB/s (1049566 bytes in 0.039s)
+
