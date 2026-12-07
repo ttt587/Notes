@@ -1,0 +1,56 @@
+苏可：PR #10 资源修复后的构建与自动检查
+日期：2026-12-04（北京时间）
+
+原始 PR #10 基准 SHA：84dad59c9d54be4ecb25fbce0e6d99d83b3cae77
+实际修复、测试及 APK 构建 SHA：43694f62f03c0a5f73fde52c5613468fd3075c96
+修复分支：member/c-today-focus-build-fix
+修复 PR：https://github.com/ttt587/Notes/pull/11
+PR 目标：feature/today-focus-local-summary（PR #10 功能分支）。
+修复由苏可获授权后完成，尚未合并；本 APK 不再声称属于原 84dad59。
+
+一、唯一源码修改
+res/values/strings.xml 的 menu_today_focus 文案，单引号增加反斜杠转义。
+显示文案仍为 Today's Focus；没有修改今日重点、摘要或提醒筛选逻辑。
+修复提交先提交到本地，再在干净工作区执行以下构建和检查。
+
+二、环境
+Windows / PowerShell；JDK 和 javac 21.0.10；AGP 8.7.3；Gradle 8.9。
+Android SDK Platform 34 Revision 3，Build Tools 34.0.0。
+compileSdk/targetSdk/minSdk：34/34/14。
+
+三、完整构建与 lint
+命令：.\gradlew.bat clean assembleDebug lintDebug --console=plain
+实际结果：BUILD SUCCESSFUL in 1m 7s；40 actionable tasks: 40 executed；exit 0。
+本轮 lint XML 独立统计：0 Error / 133 Warning。
+完整日志：build-full.log；完整报告：lint-results-debug.xml / lint-results-debug.html。
+仍有 JDK21 编译 Java8 的弃用提示，无编译错误。
+
+四、摘要与源码检查
+按 doc/today-focus.md 执行：
+javac --release 8 -encoding UTF-8 -d ../.work/summary-test src/net/micode/notes/tool/LocalSummary.java tests/summary/LocalSummaryTest.java
+java -cp ../.work/summary-test LocalSummaryTest
+实际输出：LocalSummary: 5 passed，退出码 0。
+源码质量检查：python -m unittest discover -s tests/quality -p 'test_*.py' -v
+实际结果：Ran 8 tests / OK，退出码 0。
+原始输出分别见 summary-compile.log、summary-test.log、quality-source.log。
+
+五、交付 APK
+文件名：Notes-PR10-43694f6-debug.apk
+实际构建提交：43694f62f03c0a5f73fde52c5613468fd3075c96
+大小：1,075,625 bytes。
+SHA-256：7030A44347C7FC9C617C81C7598C8527EBCDB2ACF5D837CD9574FE8EC6E1F671
+SDK34 apksigner verify --verbose：Verifies；v1/v2 true；退出码 0。
+原始签名日志见 apk-signature.log。
+应将本 APK 文件实际发给钟萱、胡嘉豪及组长，不能只发送本机 C 盘路径。
+若对方模拟器旧安装使用不同调试签名，可能拒绝覆盖安装；只在专用测试模拟器上备份/清理旧安装后使用本包，或按团队签名环境重建，不操作个人真实便签数据。
+
+六、基本安装验证（不代替其他组员的设备验收）
+设备：Pixel_2，emulator-5554，Android API 36 / x86_64。
+adb install -r：Success。
+冷启动 NotesListActivity：Status: ok；LaunchState: COLD；TotalTime 4775 ms。
+前台：net.micode.notes/.ui.NotesListActivity。
+启动检查期间 AndroidRuntime:E 输出为空。
+实际安装/启动日志：install-launch.log。
+本轮新截图：api36-install-launch.png、today-focus-menu.png。
+本轮未将这两项冒烟检查计作今日重点筛选、回收站、去重、24小时边界和中文界面的完整设备验收。
+这些场景仍由组员使用本次同一 SHA APK 继续完成，PR #10 暂不合并到 develop。
