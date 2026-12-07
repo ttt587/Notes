@@ -42,6 +42,10 @@ try {
     if ($results[-1].ExitCode -eq 0) {
         Run-Check 'reminder-jvm' $java @('-cp', $classes, 'net.micode.notes.tool.QuickReminderTest')
     }
+    Run-Check 'summary-jvm-compile' $javac @('--release', '8', '-encoding', 'UTF-8', '-d', $classes, 'src/net/micode/notes/tool/LocalSummary.java', 'tests/summary/LocalSummaryTest.java')
+    if ($results[-1].ExitCode -eq 0) {
+        Run-Check 'summary-jvm' $java @('-cp', $classes, 'LocalSummaryTest')
+    }
     if ($Build) {
         Run-Check 'android-build-lint' (Join-Path $repoRoot 'gradlew.bat') @('clean', 'assembleDebug', 'lintDebug', '--console=plain')
     }

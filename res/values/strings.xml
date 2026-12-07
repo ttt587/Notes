@@ -41,6 +41,10 @@
     <!-- notes list string -->
     <string name="format_folder_files_count" translatable="false">(%d)</string>
     <string name="menu_create_folder">New Folder</string>
+    <string name="menu_today_focus">Today\'s Focus</string>
+    <string name="today_focus_empty">No pinned or upcoming reminder notes</string>
+    <string name="today_focus_summary">Offline key sentence</string>
+    <string name="today_focus_open">Open note</string>
     <string name="menu_export_text">Export text</string>
     <string name="menu_sync">Sync</string>
     <string name="menu_sync_cancel">Cancel syncing</string>
