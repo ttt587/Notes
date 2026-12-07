@@ -1,0 +1,2 @@
+# Preserve the original evidence bytes for checksum verification.
+evidence/** -text

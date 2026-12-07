@@ -1,0 +1,8 @@
+实际测试及构建提交：43694f62f03c0a5f73fde52c5613468fd3075c96
+文件名：Notes-PR10-43694f6-debug.apk
+大小：1075625 bytes
+SHA-256：7030A44347C7FC9C617C81C7598C8527EBCDB2ACF5D837CD9574FE8EC6E1F671
+合并后代码提交：e989f5898e6ff9f9e65abf73be9dbf329ee9919d
+两提交的 Git tree：72ccc159fb5fbaa003da1c869e9d65e097b3d5af
+git diff --exit-code 43694f6 e989f58：exit 0，受跟踪文件无差异。
+APK 哈希用于识别实际测试的二进制；代码文件树一致不保证不同机器的重建 APK 哈希一致。

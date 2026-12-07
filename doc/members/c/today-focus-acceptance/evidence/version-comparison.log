@@ -1,0 +1,8 @@
+2026-12-07 16:01:55 +08:00
+TEST_COMMIT=43694f62f03c0a5f73fde52c5613468fd3075c96
+TEST_TREE=72ccc159fb5fbaa003da1c869e9d65e097b3d5af
+TEST_SUBJECT=fix: escape apostrophe in today focus resource
+MERGED_COMMIT=e989f5898e6ff9f9e65abf73be9dbf329ee9919d
+MERGED_TREE=72ccc159fb5fbaa003da1c869e9d65e097b3d5af
+MERGED_SUBJECT=Merge pull request #10 from ttt587/feature/today-focus-local-summary
+FILE_DIFF_EXIT=0
